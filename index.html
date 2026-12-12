@@ -187,6 +187,23 @@ body.playing-round #mute{right:auto;left:calc(var(--safe-l) + 64px)}
 #unsupported{display:none;margin-top:24px;max-width:30em;font-size:clamp(16px,2vw,20px);font-weight:700;line-height:1.55;word-break:keep-all}
 #unsupported.on{display:block}
 @media (orientation:landscape){#remark{top:72%;max-width:min(74vw,34em)}}
+#languageBox{position:fixed;z-index:7;top:calc(var(--safe-t) + 12px);right:calc(var(--safe-r) + 118px);
+  display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;height:44px;padding:0 9px;
+  background:white;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:14px;font-weight:700}
+#languageBox::after{content:"▾";font-size:12px}
+#languageBox:focus-within{outline:3px solid var(--red);outline-offset:3px}
+#language{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit;touch-action:manipulation}
+body.playing-round #languageBox{right:auto;left:calc(var(--safe-l) + 118px)}
+#title{padding-top:calc(var(--safe-t) + max(72px,7vh))}
+#board{box-sizing:border-box;max-width:91vw}
+#board .row b{white-space:nowrap}
+#againBox{max-width:92vw;text-align:right}
+#hint{width:max-content;max-width:90vw;white-space:normal}
+#big{width:max-content;max-width:92vw;white-space:normal;text-align:center}
+@media(max-width:480px){:is(html:lang(ja),html:lang(zh)) #big{font-size:clamp(27px,7.6vw,37px)}}
+html:not(:lang(ko)) :is(#caption,#joke,#hint,#remark){word-break:normal;overflow-wrap:anywhere}
+html:lang(en) #fire{font-size:26px}
+@media(max-width:400px){html:lang(en) #title h1{font-size:clamp(40px,12vw,48px)}}
 </style>
 </head>
 <body>
@@ -198,7 +215,7 @@ body.playing-round #mute{right:auto;left:calc(var(--safe-l) + 64px)}
 <div id="remark" aria-live="polite"></div>
 <div id="hud" class="halo">
   <div id="score">점수 0</div><div id="kills">0 KILL</div><div id="timer"></div>
-  <div id="ammo"><span id="ammoN">10</span><span id="ammoM">/ 10</span><div id="ammoBar"></div><div id="reloading">장전 중…</div></div>
+  <div id="ammo"><span id="ammoN">10</span><span id="ammoM">/ 10</span><div id="ammoBar"></div><div id="reloading" data-msg="reload">장전 중…</div></div>
 </div>
 <div id="cross"><svg viewBox="0 0 64 64"><g fill="none" stroke="#232323" stroke-width="3" stroke-linecap="round"><path d="M32 3c-3 2-8 6-8 6M32 61c2-4 6-8 6-8"/><circle cx="32" cy="32" r="17"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10"/></g><circle cx="32" cy="32" r="3.2" fill="#232323"/></svg></div>
 <div id="finalCountdown" aria-live="off"></div>
@@ -207,23 +224,26 @@ body.playing-round #mute{right:auto;left:calc(var(--safe-l) + 64px)}
 <div id="big"></div>
 <div id="board"></div>
 <div id="black"></div>
-<div id="againBox"><div class="t halo">삶의 의미</div><button id="again" class="btn">다시 물어보기</button></div>
-<button id="fire" aria-label="발사">탕</button>
-<button id="mute" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">
+<div id="againBox"><div class="t halo" data-msg="title">삶의 의미</div><button id="again" class="btn" data-msg="again">다시 물어보기</button></div>
+<button id="fire" data-msg="bang" data-label="fire" aria-label="발사">탕</button>
+<button id="mute" data-label="mute" data-tip="mute" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">
   <svg viewBox="0 0 24 24" fill="none" stroke="#232323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
 </button>
-<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a>
+<a id="arcadeFace" data-label="arcadeLink" data-tip="arcade" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" aria-label="혐규오락실 — 다른 게임 하러 가기" title="혐규오락실"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"/><g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13.2 8.4V17.9"/><path d="M20.4 6.2V16.6"/><path d="M27.6 6.2V16.6"/><path d="M34.6 8.8V18.3"/></g><g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"/><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"/></g><path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"/></svg></a>
+<label id="languageBox"><span aria-hidden="true">한국어</span><select id="language" data-label="language" aria-label="언어"><option value="auto">자동</option></select></label>
 <div id="title">
-  <h1>삶의 의미</h1>
-  <button id="start" class="btn">시작하기</button>
-  <div id="unsupported" role="status">이 브라우저에서는 3D 화면을 열 수 없습니다.<br>Chrome 또는 Samsung Internet에서 다시 열어주세요.</div>
+  <h1 data-msg="title">삶의 의미</h1>
+  <button id="start" class="btn" data-msg="start">시작하기</button>
+  <div id="unsupported" role="status"><span data-msg="unsupported">이 브라우저에서는 3D 화면을 열 수 없습니다.</span><br><span data-msg="reopen">Chrome 또는 Samsung Internet에서 다시 열어주세요.</span></div>
 </div>
 
+<script src="locale.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
+const {text:tr, bind:bindText}=lifeLocale;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -995,11 +1015,11 @@ function paintLectureBoard(cv,narrow=false){
   // 보드가 Y축으로 뒤집혀 있어 캔버스의 왼쪽이 화면에서는 오른쪽으로 보인다.
   // 손을 든 강연자와 겹치지 않는 보드 오른쪽에 질문을 배치한다.
   const cx=w*(narrow?0.27:0.30);
-  if(narrow){markerText('삶의',cx,h*0.38,145,w*0.30);markerText('의미란?',cx,h*0.66,145,w*0.36);}
-  else markerText('삶의 의미란?',cx,h*0.46,165,w*0.50);
+  if(narrow){markerText(tr('boardTop'),cx,h*0.38,145,w*0.30);markerText(tr('boardBottom'),cx,h*0.66,145,w*0.36);}
+  else markerText(tr('boardWide'),cx,h*0.46,165,w*0.50);
   c.save();c.strokeStyle='rgba(36,40,39,.78)';c.lineWidth=7;c.lineCap='round';c.beginPath();
   c.moveTo(w*(narrow?0.08:0.05),h*(narrow?0.83:0.69));c.quadraticCurveTo(cx,h*(narrow?0.86:0.72),w*(narrow?0.50:0.55),h*(narrow?0.82:0.68));c.stroke();c.restore();
-  if(!narrow){c.save();c.globalAlpha=.58;c.fillStyle='#343a38';c.font="600 46px 'Noto Sans KR','Noto Sans CJK KR',sans-serif";c.textAlign='center';c.fillText('행복   ·   목적   ·   가치',cx,h*0.85);c.restore();}
+  if(!narrow){c.save();c.globalAlpha=.58;c.fillStyle='#343a38';c.font="600 46px 'Noto Sans KR','Noto Sans CJK KR',sans-serif";c.textAlign='center';c.fillText(tr('boardSub'),cx,h*0.85,w*0.52);c.restore();}
 }
 (function buildStage(){
   const stageFloor=new THREE.Mesh(new THREE.BoxGeometry(30,1,7),hatchMat(false,0.0));stageFloor.position.set(0,-0.5,4.2);stageGroup.add(stageFloor);
@@ -1132,7 +1152,7 @@ function speakerUpdate(dt,t){
     if(w>0){r.root.updateMatrixWorld(true);const tw=new THREE.Vector3();S.grab.getWorldPosition(tw);ikArm(r,r.arms[0],tw,w);}
     if(!S.racked&&T>=0.56){S.racked=true;sRack();}
     if(!S.clacked&&T>=0.72){S.clacked=true;shake=0.6;const gp=new THREE.Vector3();S.slide.getWorldPosition(gp);const g=toScreen(gp);
-      fxDiv('tang halo',g.x+rnd(40,70),g.y-rnd(50,80),'철컥',700,{'--r':rnd(-14,-4)+'deg'});}
+      fxDiv('tang halo',g.x+rnd(40,70),g.y-rnd(50,80),'clack',700,{'--r':rnd(-14,-4)+'deg'});}
   }else{S.slide.position.y=0;}
   S.gun.rotation.y=lerp(S.gun.rotation.y,S.mode==='reload'?-0.2:0,1-Math.exp(-14*dt));
   S.recoil=Math.max(0,S.recoil-dt*6);
@@ -1206,7 +1226,7 @@ function vmUpdate(rdt,dt){
 
     if(T>=0.66&&T<0.76)slideZ=0.075*Math.min(1,(T-0.66)/0.06);else if(T>=0.76&&T<0.8)slideZ=0.075*(1-(T-0.76)/0.04);
     if(!V.relRack&&T>=0.62){V.relRack=true;sRack();}
-    if(!V.relDone&&T>=0.8){V.relDone=true;G.ammo=MAG;setAmmo();fxDiv('tang halo',W*0.62+rnd(-20,20),H*0.6+rnd(-20,20),'철컥',600,{'--r':rnd(-12,-4)+'deg'});camKick(0.012,0.3);}
+    if(!V.relDone&&T>=0.8){V.relDone=true;G.ammo=MAG;setAmmo();fxDiv('tang halo',W*0.62+rnd(-20,20),H*0.6+rnd(-20,20),'clack',600,{'--r':rnd(-12,-4)+'deg'});camKick(0.012,0.3);}
     if(T>=1.02){V.rel=-1;$('#ammo').classList.remove('rel');}
   }
   // right hand
@@ -1722,8 +1742,22 @@ function sLaugh(voices,dur){
 }
 
 /* ================= speech ================= */
-let koVoice=null,speechCurrent=null,speechCurrentItem=null,speechQueue=[],speechWatchdog=null,speechPrimed=false;
-function findVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();koVoice=vs.find(v=>v.default&&/^ko/i.test(v.lang))||vs.find(v=>/ko[-_]KR/i.test(v.lang))||vs.find(v=>/^ko/i.test(v.lang))||null;}
+let gameVoice=null,speechCurrent=null,speechCurrentItem=null,speechQueue=[],speechWatchdog=null,speechPrimed=false;
+function findVoice(){
+  if(!('speechSynthesis' in window))return;
+  const tag=lifeLocale.speechTag.toLowerCase(),lang=document.documentElement.lang;
+  const vs=speechSynthesis.getVoices().filter(v=>lifeLocale.matchTag(v.lang)===lang);
+  gameVoice=vs.find(v=>v.lang.toLowerCase().replace('_','-')===tag)||vs.find(v=>v.default)||vs[0]||null;
+}
+function refreshSpeech(){
+  if(speechCurrentItem){
+    const item=speechCurrentItem;
+    speechCurrent.onstart=speechCurrent.onend=speechCurrent.onerror=null;
+    speechCurrent=null;speechCurrentItem=null;clearTimeout(speechWatchdog);
+    speechSynthesis.cancel();speechQueue.unshift(item);
+  }
+  findVoice();pumpSpeech();
+}
 function speechDuck(on){if(A.master&&A.ctx&&!A.muted)A.master.gain.setTargetAtTime(on?0.58:0.85,A.ctx.currentTime,0.025);}
 function stopSpeech(){
   const shouldCancel='speechSynthesis' in window&&(!!speechCurrent||speechSynthesis.speaking||speechSynthesis.pending);
@@ -1735,8 +1769,8 @@ function stopSpeech(){
 }
 function pumpSpeech(){
   if(speechCurrent||!speechQueue.length||A.muted||document.hidden||!('speechSynthesis' in window))return;
-  findVoice();const item=speechQueue.shift(),u=new SpeechSynthesisUtterance(item.text);speechCurrent=u;speechCurrentItem=item;
-  u.lang='ko-KR';if(koVoice)u.voice=koVoice;
+  findVoice();const item=speechQueue.shift(),u=new SpeechSynthesisUtterance(tr(item.text));speechCurrent=u;speechCurrentItem=item;
+  u.lang=lifeLocale.speechTag;if(gameVoice)u.voice=gameVoice;
   const shout=!!item.o.shout;
   u.rate=item.o.rate??(shout?1.34:1.05);
   u.pitch=item.o.pitch??(shout?1.1:1);
@@ -1746,9 +1780,9 @@ function pumpSpeech(){
     if(!started&&item.o.onStart)item.o.onStart();
     if(speechCurrent===u)speechCurrent=null;if(speechCurrentItem===item)speechCurrentItem=null;
     speechDuck(false);item.resolve(started);setTimeout(pumpSpeech,55);};
-  u.onstart=()=>{if(doneOnce)return;if(!started){started=true;clearTimeout(speechWatchdog);speechWatchdog=setTimeout(()=>{if(speechCurrent===u){try{speechSynthesis.cancel();}catch(e){}done();}},Math.max(5000,item.text.length*350));if(item.o.onStart)item.o.onStart();}};
+  u.onstart=()=>{if(doneOnce)return;if(!started){started=true;clearTimeout(speechWatchdog);speechWatchdog=setTimeout(()=>{if(speechCurrent===u){try{speechSynthesis.cancel();}catch(e){}done();}},Math.max(5000,u.text.length*350));if(item.o.onStart)item.o.onStart();}};
   u.onend=done;u.onerror=done;speechDuck(true);
-  speechWatchdog=setTimeout(()=>{if(speechCurrent===u){try{speechSynthesis.cancel();}catch(e){}done();}},item.o.maxStartDelay??Math.max(5000,item.text.length*350));
+  speechWatchdog=setTimeout(()=>{if(speechCurrent===u){try{speechSynthesis.cancel();}catch(e){}done();}},item.o.maxStartDelay??Math.max(5000,u.text.length*350));
   try{speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){done();}
 }
 function say(text,o){
@@ -1767,7 +1801,7 @@ async function sceneSpeech(text,o,show,minMs){
 }
 function unlockSpeech(){
   if(speechPrimed||A.muted||!('speechSynthesis' in window))return;speechPrimed=true;findVoice();
-  try{speechSynthesis.resume();const u=new SpeechSynthesisUtterance('.');u.lang='ko-KR';u.volume=0;u.rate=10;speechSynthesis.speak(u);}catch(e){}
+  try{speechSynthesis.resume();const u=new SpeechSynthesisUtterance('.');u.lang=lifeLocale.speechTag;u.volume=0;u.rate=10;speechSynthesis.speak(u);}catch(e){}
 }
 if('speechSynthesis' in window){findVoice();speechSynthesis.onvoiceschanged=()=>{findVoice();pumpSpeech();};}
 
@@ -1785,8 +1819,8 @@ function updateFinalCountdown(tl){
 }
 let capTimer=null;
 function caption(text,ms){
-  clearTimeout(capTimer);capEl.textContent=text;capEl.classList.add('on');
-  speaker.talk=Math.min(3.5,0.09*text.length+0.4);
+  clearTimeout(capTimer);bindText(capEl,text);capEl.classList.add('on');
+  speaker.talk=Math.min(3.5,0.09*lifeLocale.originalLength(text)+0.4);
   if(ms)capTimer=setTimeout(()=>capEl.classList.remove('on'),ms);
   updateCaption();
 }
@@ -1801,12 +1835,12 @@ function updateCaption(){
   capEl.style.setProperty('--tx',clamp(s.x-left,34,Math.max(34,w-34))+'px');
   capEl.style.transformOrigin=clamp(s.x-left,34,Math.max(34,w-34))+'px 100%';
 }
-function jokeOn(text){const j=$('#joke');j.textContent=text;j.classList.remove('on');void j.offsetWidth;j.classList.add('on');speaker.talk=Math.min(3.5,0.09*text.length+0.4);}
-function jokeUpdate(text){const j=$('#joke');j.textContent=text;j.classList.add('on');speaker.talk=Math.min(3.5,0.09*text.length+0.4);}
-function bigLine(text){bigEl.textContent=text;bigEl.classList.remove('on');void bigEl.offsetWidth;bigEl.classList.add('on');}
+function jokeOn(text){const j=$('#joke');bindText(j,text);j.classList.remove('on');void j.offsetWidth;j.classList.add('on');speaker.talk=Math.min(3.5,0.09*lifeLocale.originalLength(text)+0.4);}
+function jokeUpdate(text){const j=$('#joke');bindText(j,text);j.classList.add('on');speaker.talk=Math.min(3.5,0.09*lifeLocale.originalLength(text)+0.4);}
+function bigLine(text){bindText(bigEl,text);bigEl.classList.remove('on');void bigEl.offsetWidth;bigEl.classList.add('on');}
 function bigOff(){bigEl.classList.remove('on');}
 function toScreen(v){const p=v.clone().project(camera);return {x:(p.x*0.5+0.5)*W,y:(-p.y*0.5+0.5)*H,z:p.z};}
-function fxDiv(cls,x,y,html,ms,style){const d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(style)for(const k in style)d.style.setProperty(k,style[k]);d.innerHTML=html;fxEl.appendChild(d);setTimeout(()=>d.remove(),ms);return d;}
+function fxDiv(cls,x,y,html,ms,style){const d=document.createElement('div');d.className=cls;d.style.left=x+'px';d.style.top=y+'px';if(style)for(const k in style)d.style.setProperty(k,style[k]);if(lifeLocale.has(html))bindText(d,html);else if(cls==='lens')d.innerHTML=html;else d.textContent=html;fxEl.appendChild(d);setTimeout(()=>d.remove(),ms);return d;}
 // 총구에 붙은 3D 화염. 화면 위에 고정된 SVG를 그리지 않는다.
 function makeGunFlash(muzzle,sideways=false){
   const root=new THREE.Group();muzzle.add(root);root.visible=false;
@@ -1894,20 +1928,20 @@ const MAG=10;
 const G={state:'title',score:0,hits:0,misses:0,postKills:0,timeLeft:40,spawnT:0,waveT:0,waveN:0,finalDone:false,noRaiseT:0,lastRemark:0,lastFire:0,token:0,live:false,freeze:0,ammo:MAG,introRaisers:[],lastTick:99,phase:'',timerStarted:false,boardReady:false};
 const PLAY_TIME=40;
 const WRONG_TIME_PENALTY=2;
-const REM_GOOD=['네, 거기 분~','뒤에 분도요~','또 계시네요~','네, 좋습니다~','솔직하셔서 좋아요~','많이들 모르시네요~','거기 옆에 분도~'];
-const REM_BAD=['어… 이분은 아셨네요~','아, 손 안 드셨구나~','이분은 아시는 분이었네요~'];
-const LAST_WORDS=['저는 알았는데…','저 손 안 들었는데…','저는 아는데요…','왜 저를…'];
-const ONO_HIT=['억','으악','꽥','컥','헉','퍽'];
-const ONO_HEAD=['퍽','빡','딱'];
+const REM_GOOD=['good1','good2','good3','good4','good5','good6','good7'];
+const REM_BAD=['bad1','bad2','bad3'];
+const LAST_WORDS=['last1','last2','last3','last4'];
+const ONO_HIT=['oof','argh','yelp','urk','gasp','thud'];
+const ONO_HEAD=['thud','whack','crack'];
 
 function setPhase(p){G.phase=p;if(window.__freezeAt===p)window.__freeze=true;}
 function setScore(bumpKill=false){
-  scoreEl.textContent='점수 '+G.score;killsEl.textContent=(G.hits+G.misses)+' KILL';
+  scoreEl.textContent=tr('score')+' '+G.score;killsEl.textContent=tr('kills',G.hits+G.misses);
   if(bumpKill){killsEl.classList.remove('bump');void killsEl.offsetWidth;killsEl.classList.add('bump');}
 }
 function beginPlayTimer(){
   if(G.state!=='play'||G.timerStarted)return;
-  G.timerStarted=true;hintEl.classList.remove('on');timerEl.textContent='남은 시간 '+Math.ceil(G.timeLeft);updateFinalCountdown(Math.ceil(G.timeLeft));
+  G.timerStarted=true;hintEl.classList.remove('on');timerEl.textContent=tr('timer',Math.ceil(G.timeLeft));updateFinalCountdown(Math.ceil(G.timeLeft));
 }
 function setAmmo(){
   $('#ammoN').textContent=G.ammo;ammoEl.classList.toggle('empty',G.ammo===0);$('#fire').classList.toggle('empty',G.ammo===0);
@@ -1918,7 +1952,7 @@ let remarkTimer=null,remarkBusy=false,lastRemarkText='';
 let timePenaltyTimer=null;
 function clearRemark(){
   clearTimeout(remarkTimer);remarkTimer=null;remarkBusy=false;
-  remarkEl.classList.remove('on','bad');remarkEl.textContent='';
+  remarkEl.classList.remove('on','bad');delete remarkEl.dataset.msg;remarkEl.textContent='';
 }
 function nextRemark(list){
   const choices=list.length>1?list.filter(t=>t!==lastRemarkText):list;
@@ -1926,9 +1960,9 @@ function nextRemark(list){
 }
 function showRemark(text,urgent){
   clearTimeout(remarkTimer);remarkBusy=true;
-  remarkEl.textContent=text;remarkEl.classList.remove('on','bad');void remarkEl.offsetWidth;
+  bindText(remarkEl,text);remarkEl.classList.remove('on','bad');void remarkEl.offsetWidth;
   if(urgent)remarkEl.classList.add('bad');remarkEl.classList.add('on');
-  speaker.talk=Math.min(3.5,0.09*text.length+0.4);
+  speaker.talk=Math.min(3.5,0.09*lifeLocale.originalLength(text)+0.4);
   stopSpeech();say(text,{rate:1.12,maxStartDelay:900});
   remarkTimer=setTimeout(()=>{remarkEl.classList.remove('on','bad');remarkBusy=false;},urgent?2000:1700);
 }
@@ -2073,13 +2107,13 @@ function fire(tx,ty){
   if(play){
     fxDiv('hitmark'+(correct?'':' red'),sx,sy,'✕',170);
     fxDiv('ono halo',hs.x+rnd(-50,50),hs.y-rnd(10,50),pick(headshot?ONO_HEAD:ONO_HIT),720,{'--r':rnd(-22,22)+'deg','--s':sizePx+'px'});
-    if(headshot)fxDiv('head halo',sx+rnd(40,70),sy-rnd(50,80),'헤드샷',760);
+    if(headshot)fxDiv('head halo',sx+rnd(40,70),sy-rnd(50,80),'headshot',760);
     G.freeze=Math.max(G.freeze,correct?0.035:0.065);
   }
   if(correct){G.score+=5;G.hits++;sDing(0.11);fxDiv('pop good halo',hs.x,hs.y-40,'+5',900);remark(REM_GOOD);sScream(Math.min(4,1+Math.floor(screams/2)));}
-  else{G.score-=10;G.misses++;G.timeLeft=Math.max(0,G.timeLeft-WRONG_TIME_PENALTY);sGasp();murmurDuck(1.2);fxDiv('pop bad halo',hs.x,hs.y-40,'−10 · −'+WRONG_TIME_PENALTY+'초',950);bubbleOn(target,pick(LAST_WORDS),1800);
+  else{G.score-=10;G.misses++;G.timeLeft=Math.max(0,G.timeLeft-WRONG_TIME_PENALTY);sGasp();murmurDuck(1.2);bindText(fxDiv('pop bad halo',hs.x,hs.y-40,'',950),'penalty',WRONG_TIME_PENALTY);bubbleOn(target,pick(LAST_WORDS),1800);
     scoreEl.classList.remove('hurt');void scoreEl.offsetWidth;scoreEl.classList.add('hurt');
-    timerEl.textContent='남은 시간 '+Math.max(0,Math.ceil(G.timeLeft));updateFinalCountdown(Math.ceil(G.timeLeft));clearTimeout(timePenaltyTimer);timerEl.classList.remove('penalty');void timerEl.offsetWidth;timerEl.classList.add('penalty');timePenaltyTimer=setTimeout(()=>timerEl.classList.remove('penalty'),440);
+    timerEl.textContent=tr('timer',Math.max(0,Math.ceil(G.timeLeft)));updateFinalCountdown(Math.ceil(G.timeLeft));clearTimeout(timePenaltyTimer);timerEl.classList.remove('penalty');void timerEl.offsetWidth;timerEl.classList.add('penalty');timePenaltyTimer=setTimeout(()=>timerEl.classList.remove('penalty'),440);
     const tok=G.token;setTimeout(()=>{if(tok===G.token&&G.state==='play')remark(REM_BAD,true);},120);}
   setScore(true);
   if(Math.random()<0.3){const al=crowd.people.filter(p=>p.alive&&!p.action&&!p.isRaised());for(let k=0;k<2&&al.length;k++)pick(al).start('clap');}
@@ -2162,8 +2196,8 @@ async function runIntro(){
   speaker.mode='raise';setShot('front');
   sFeedback();murmurTo(0,0.2);
   await sleep(450);if(!alive())return;
-  const q='나는 삶의 의미를 모르겠다\n하시는 분 계시나요?';
-  await sceneSpeech('나는 삶의 의미를 모르겠다 하시는 분, 계시나요?',{rate:1.0},
+  const q='question';
+  await sceneSpeech('questionVoice',{rate:1.0},
     ()=>{if(alive()){setPhase('q');caption(q);}},3200);if(!alive())return;
   captionOff();speaker.mode='mic';setShot('over');murmurTo(0.02,0.3);setPhase('hands');
   const ppl=crowd.people.slice().sort(()=>Math.random()-0.5);
@@ -2173,25 +2207,31 @@ async function runIntro(){
   await sleep(2400);if(!alive())return;
   speaker.mode='reload';speaker.relT=0;speaker.racked=false;speaker.clacked=false;setShot('close');murmurTo(0,0.1);setPhase('reload');
   await sleep(1250);if(!alive())return;
-  await sceneSpeech('그럼! 죽어!',{shout:true},()=>{if(alive()){
+  await sceneSpeech('shoutVoice',{shout:true},()=>{if(alive()){
     speaker.mode='angry';speaker.aim.copy(cam.pos);
-    setPhase('angry');bigLine('그럼 죽어!!!');shake=1.4;
+    setPhase('angry');bigLine('shout');shake=1.4;
   }},1300);if(!alive())return;
   bigOff();blackEl.classList.add('on');
   await sleep(90);if(!alive())return;
   setShot('pov');speaker.mode='aim';VM.drawT=0;if(!locked)cv.style.cursor='default';
   G.introRaisers.forEach(p=>{if(p.alive&&p.action&&p.action.type==='raise'){const a=p.action;a.hold=Math.max(0,a.t-a.rise)+rnd(6.8,8.6);a.dur=a.rise+a.hold+0.8;}});
   G.state='play';document.body.classList.add('playing-round');blackEl.classList.remove('on');hudEl.classList.add('on');murmurTo(0.03,0.6);setPhase('play');
-  timerEl.textContent='준비';
+  timerEl.textContent=tr('ready');
   sUi(700);crossEl.classList.add('on');
   setTimeout(()=>{if(alive()){ammoEl.classList.add('on');if(IS_TOUCH)fireEl.classList.add('on');sUi(900);}},160);
-  setTimeout(()=>{if(alive()&&!G.timerStarted){hintEl.innerHTML='손 든 사람을 쏘세요<small>'+(IS_TOUCH?'화면 드래그: 조준 · 탕 버튼: 발사':'마우스: 조준 · 클릭: 발사 · R: 장전')+'<br>엉뚱한 사람을 쏘면 −'+WRONG_TIME_PENALTY+'초</small>';hintEl.classList.add('on');sUi(1100);}},320);
+  setTimeout(()=>{if(alive()&&!G.timerStarted){renderHint();hintEl.classList.add('on');sUi(1100);}},320);
   setTimeout(()=>{if(alive())beginPlayTimer();},3000);
 }
+function renderHint(){
+  const small=document.createElement('small');
+  small.append(tr(IS_TOUCH?'touchHint':'mouseHint'),document.createElement('br'),tr('wrongHint',WRONG_TIME_PENALTY));
+  hintEl.replaceChildren(tr('aimHint'),small);
+}
 function buildBoard(){
-  boardEl.innerHTML=`<div class="row"><span>죽인 사람</span><b><span id="deadN">0</span>명</b></div>
-    <div class="row red"><span>삶의 의미를 아는데 죽은 사람</span><b><span id="wrongN">0</span>명</b></div>
-    <div class="row sum"><span>점수</span><b id="resultScore">0</b></div>`;
+  boardEl.innerHTML=`<div class="row"><span data-msg="dead"></span><b><span id="deadN">0</span><span data-msg="peopleUnit"></span></b></div>
+    <div class="row red"><span data-msg="wrong"></span><b><span id="wrongN">0</span><span data-msg="peopleUnit"></span></b></div>
+    <div class="row sum"><span data-msg="score"></span><b id="resultScore">0</b></div>`;
+  for(const el of boardEl.querySelectorAll('[data-msg]'))el.textContent=tr(el.dataset.msg);
 }
 function updateBoardNumbers(){
   if(!G.boardReady)return;
@@ -2235,10 +2275,10 @@ async function runEnding(){
   hudEl.classList.remove('on');ammoEl.classList.remove('on');blackEl.classList.add('on');
   await sleep(80);if(!alive())return;
   speaker.mode='spread';setShot('reverse');blackEl.classList.remove('on');
-  await sceneSpeech('크크, 농담입니다.',{rate:1.02,pitch:1.1},
-    ()=>{if(alive()){setPhase('joke');jokeOn('ㅋㅋ 농담입니다.');}},1600);if(!alive())return;
-  await sceneSpeech('삶의 의미 같은 건 없구요, 아무나 죽인 거였습니다~',{rate:1.02,pitch:1.1},
-    ()=>{if(alive())jokeUpdate('삶의 의미 같은 건 없구요 아무나 죽인 거였습니다~~^^');},4200);if(!alive())return;
+  await sceneSpeech('jokeVoice',{rate:1.02,pitch:1.1},
+    ()=>{if(alive()){setPhase('joke');jokeOn('joke');}},1600);if(!alive())return;
+  await sceneSpeech('punchVoice',{rate:1.02,pitch:1.1},
+    ()=>{if(alive())jokeUpdate('punchline');},4200);if(!alive())return;
   captionOff();
   const survivors=crowd.people.filter(p=>p.alive);
   survivors.forEach(p=>{p.laughing=true;p.laughFace=Math.random()<0.55?FACE.laughB:FACE.laughA;});
@@ -2253,13 +2293,20 @@ async function runEnding(){
   await sleep(550);if(!alive())return;
   $('#againBox').classList.add('on');
 }
+function laughGlyph(index, position){
+  if(index===' ')return ' ';
+  const glyphs=tr('laugh');
+  return glyphs[document.documentElement.lang==='en'?(position%9)%2:Number(index)];
+}
 async function kkLoop(tok,n){
-  const glyphs=n>0?['ㅋ','ㅋ','ㅋ','ㄱ','ㄲ','ㅋ','ㄱ','ㅣ']:['ㅋ'];
+  const glyphCount=tr('laugh').length;
   const lines=n>0?(portrait?6:3):1,per=n>0?(portrait?12:22):6;
   const rows=[];for(let r=0;r<lines;r++){const d=document.createElement('div');kkEl.appendChild(d);rows.push(d);}
   for(let r=0;r<lines;r++)for(let i=0;i<per;i++){
     if(tok!==G.token)return;
-    rows[r].textContent+=(i%9===8&&n>0)?' ':pick(glyphs);
+    const index=(i%9===8&&n>0)?' ':String(n>0?Math.floor(Math.random()*glyphCount):i%2);
+    const row=rows[r];row.dataset.laugh=(row.dataset.laugh||'')+index;
+    row.textContent+=laughGlyph(index,i);
     await sleep(n>0?55:180);
   }
 }
@@ -2270,6 +2317,7 @@ $('#mute').addEventListener('click',e=>{e.stopPropagation();setMuted(!A.muted);}
 $('#mute').classList.toggle('off',A.muted);
 ammoEl.addEventListener('click',e=>{e.stopPropagation();if(G.state==='play'&&G.ammo<MAG)startReload();});
 window.addEventListener('keydown',e=>{
+  if(e.target===$('#language'))return;
   if(e.key==='r'||e.key==='R'||e.key==='ㄱ'){if(G.state==='play'&&G.ammo<MAG)startReload();}
   if(e.key==='m'||e.key==='M'||e.key==='ㅡ'){setMuted(!A.muted);}
 });
@@ -2356,7 +2404,7 @@ function frame(now){
   clockT+=dt;
   if(G.state==='play'){
     if(G.timerStarted){
-      G.timeLeft-=rdt;const tl=Math.max(0,Math.ceil(G.timeLeft));timerEl.textContent='남은 시간 '+tl;updateFinalCountdown(tl);
+      G.timeLeft-=rdt;const tl=Math.max(0,Math.ceil(G.timeLeft));timerEl.textContent=tr('timer',tl);updateFinalCountdown(tl);
       if(tl<=10){timerEl.classList.add('low');if(tl<G.lastTick&&tl>0)sTimer(tl);}G.lastTick=tl;
       scheduleCrowd(dt);
       const alive=crowd.people.filter(p=>p.alive).length;
@@ -2383,6 +2431,19 @@ W=window.innerWidth;H=window.innerHeight;
 portrait=layoutPortrait();
 buildCrowd(portrait);
 resize();setShot('over');setAmmo();
+function refreshGameLanguage(){
+  setScore();
+  if(G.state==='play')timerEl.textContent=G.timerStarted?tr('timer',Math.max(0,Math.ceil(G.timeLeft))):tr('ready');
+  if(hintEl.classList.contains('on'))renderHint();
+  for(const row of kkEl.children){
+    row.textContent=Array.from(row.dataset.laugh||'',laughGlyph).join('');
+  }
+  const board=stageGroup.userData.whiteboardTex;
+  if(board){paintLectureBoard(board.image,portrait);board.needsUpdate=true;}
+  updateCaption();
+}
+window.addEventListener('life-language',()=>{refreshGameLanguage();refreshSpeech();});
+refreshGameLanguage();
 requestAnimationFrame(frame);
 window.__G=G;window.__cam=camera;window.__camS=cam;window.__fire=fire;window.__crowd=()=>crowd;window.__runIntro=runIntro;window.__runEnding=runEnding;window.__setShot=setShot;window.__VM=VM;window.__speaker=speaker;
 window.__look=(y,p)=>{cam.yaw=cam.yawT=y;cam.pitch=cam.pitchT=p;};window.__reload=startReload;
