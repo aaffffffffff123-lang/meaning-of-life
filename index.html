@@ -215,6 +215,11 @@ body.playing-round #languageBox{right:auto;left:calc(var(--safe-l) + 118px)}
 html:not(:lang(ko)) :is(#caption,#joke,#hint,#remark){word-break:normal;overflow-wrap:anywhere}
 html:lang(en) #fire{font-size:26px}
 @media(max-width:400px){html:lang(en) #title h1{font-size:clamp(40px,12vw,48px)}}
+@supports not (inset: 0) {
+  #stage, #fx, #black, #edge, #title, #language {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
+}
 </style>
 </head>
 <body>
