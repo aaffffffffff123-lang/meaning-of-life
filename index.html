@@ -972,6 +972,12 @@ const $=s=>document.querySelector(s);
 const {text:tr, bind:bindText}=lifeLocale;
 // 순화버전(window.HG_MILD): 총은 물총이고, 피 대신 물이 튄다. 맞은 사람은 죽지 않고 젖어서 드러눕는다. 원본은 그대로다.
 const MILD=!!window.HG_MILD, alt=(a,b)=>MILD?b:a;
+// 한국판 글상자(/arcade/region.js)가 위쪽 단추를 가리지 않게: 좁은 화면에서는 왼쪽 위, 쏘는 동안에는 왼쪽으로 옮겨 온 단추 밑
+if(MILD){
+  const root=document.documentElement.style,lay=()=>{const slim=innerWidth<600,round=document.body.classList.contains('playing-round');
+    if(slim){root.setProperty('--hg-sign-left','10px');root.setProperty('--hg-sign-top','calc('+(round?56:12)+'px + env(safe-area-inset-top))');}else{root.removeProperty('--hg-sign-left');root.removeProperty('--hg-sign-top');}};
+  new MutationObserver(lay).observe(document.body,{attributes:true,attributeFilter:['class']});addEventListener('resize',lay);lay();
+}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

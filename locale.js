@@ -63,21 +63,14 @@ const lifeLocale = (() => {
     punchVoice: ["삶의 의미 같은 건 없구요, 아무나 죽인 거였습니다~", "Life has no meaning. I was just killing people at random.", "生きる意味なんてありませんよ。適当に人を殺してただけです。", "人生哪有什么意义，我就是随便杀几个人而已啦。", "人生哪有什麼意義，我就是隨便殺幾個人而已啦。"],
     laugh: ["ㅋㅋㅋㄱㄲㅋㄱㅣ", "HAHAHAHA", "ハハハハハハハハ", "哈哈哈哈哈哈哈哈", "哈哈哈哈哈哈哈哈"]
   };
-  // 순화버전(window.HG_MILD): 총은 물총이고 아무도 죽지 않는다
+  // 순화버전(window.HG_MILD): 총은 물총. 대사는 원본 그대로 두고 총소리와 장전 글만 바꾼다
   if (window.HG_MILD) Object.assign(messages, {
     bang: ["찍", "Squirt", "ピュッ", "滋", "滋"],
     reload: ["물 채우는 중…", "Refilling…", "給水中…", "加水中…", "加水中…"],
     thud: ["철썩", "Splash", "バシャ", "哗", "嘩"],
     whack: ["찰싹", "Splat", "ピシャ", "啪", "啪"],
     crack: ["첨벙", "Sploosh", "ザブン", "噗", "噗"],
-    kills: ["{n} HIT", "Hits {n}", "ヒット {n}", "命中 {n}", "命中 {n}"],
-    shout: ["그럼 맞아!!!", "Then take this!!!", "じゃあ食らえ！！！", "那就接招吧！！！", "那就接招吧！！！"],
-    shoutVoice: ["그럼! 맞아!", "Then take this!", "じゃあ、食らえ！", "那就接招吧！", "那就接招吧！"],
-    touchHint: ["화면 드래그: 조준 · 찍 버튼: 발사", "Drag to aim · Tap Squirt to fire", "ドラッグで照準 · ピュッで発射", "拖动瞄准 · 按「滋」射击", "拖曳瞄準 · 按「滋」射擊"],
-    dead: ["맞힌 사람", "People hit", "当てた人数", "被射中的人", "被射中的人"],
-    wrong: ["삶의 의미를 아는데 맞은 사람", "Hit despite knowing the meaning of life", "生きる意味を知っていたのに当たった人", "知道人生意义却被射中的人", "知道人生意義卻被射中的人"],
-    punchline: ["삶의 의미 같은 건 없구요 아무나 쏜 거였습니다~~^^", "Life has no meaning. I was just shooting people at random. :)", "生きる意味なんてありませんよ。適当に人を撃ってただけです〜＾＾", "人生哪有什么意义，我就是随便射几个人而已啦～^^", "人生哪有什麼意義，我就是隨便射幾個人而已啦～^^"],
-    punchVoice: ["삶의 의미 같은 건 없구요, 아무나 쏜 거였습니다~", "Life has no meaning. I was just shooting people at random.", "生きる意味なんてありませんよ。適当に人を撃ってただけです。", "人生哪有什么意义，我就是随便射几个人而已啦。", "人生哪有什麼意義，我就是隨便射幾個人而已啦。"]
+    touchHint: ["화면 드래그: 조준 · 찍 버튼: 발사", "Drag to aim · Tap Squirt to fire", "ドラッグで照準 · ピュッで発射", "拖动瞄准 · 按「滋」射击", "拖曳瞄準 · 按「滋」射擊"]
   });
   const tags = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant'];
   const names = ['한국어', 'English', '日本語', '简体中文', '繁體中文'];
