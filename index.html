@@ -2493,9 +2493,14 @@ function stopSpeech(){
   if(shouldCancel)try{speechSynthesis.cancel();}catch(e){}
   speechDuck(false);
 }
+// 화면 글의 ~ ^^ … 는 기기 목소리에 따라 "물결표시"처럼 기호 이름으로 읽힌다. 화면은 그대로 두고 목소리에는 말만 넘긴다.
+function spokenText(text){
+  const pause={ja:'、','zh-Hans':'，','zh-Hant':'，'}[document.documentElement.lang]||', ';
+  return text.replace(/[\^＾]{2,}/g,'').replace(/\s*[~˜∼〜～〰…]+\s*$/,'').replace(/\s*[~˜∼〜～〰…]+\s*/g,pause);
+}
 function pumpSpeech(){
   if(speechCurrent||!speechQueue.length||A.muted||document.hidden||!('speechSynthesis' in window))return;
-  findVoice();const item=speechQueue.shift(),u=new SpeechSynthesisUtterance(tr(item.text));speechCurrent=u;speechCurrentItem=item;
+  findVoice();const item=speechQueue.shift(),u=new SpeechSynthesisUtterance(spokenText(tr(item.text)));speechCurrent=u;speechCurrentItem=item;
   u.lang=lifeLocale.speechTag;if(gameVoice)u.voice=gameVoice;
   const shout=!!item.o.shout;
   u.rate=item.o.rate??(shout?1.34:1.05);
