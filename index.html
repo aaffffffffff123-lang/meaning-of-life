@@ -2880,7 +2880,9 @@ function updateCaption(){
   const v=new THREE.Vector3().setFromMatrixPosition(speaker.rig.head.matrixWorld);v.y+=0.27;const s=toScreen(v);
   const w=capEl.offsetWidth,h=capEl.offsetHeight,m=14;
   const top=clamp(s.y-34-h,m,Math.max(m,H-h-m));
-  const left=clamp(s.x-w*0.3,m,Math.max(m,W-w-m));
+  // 폰을 눕히면 말풍선이 화면 맨 위까지 올라가서 오른쪽 위 단추들이 글을 가린다. 그 줄에 걸리면 단추 왼쪽까지만 쓴다
+  const bar=$('#languageBox').getBoundingClientRect(),right=top<bar.bottom+8&&bar.left>W/2?bar.left-14:W-m;
+  const left=clamp(s.x-w*0.3,m,Math.max(m,right-w));
   capEl.style.left=left+'px';capEl.style.top=top+'px';
   capEl.style.setProperty('--tx',clamp(s.x-left,34,Math.max(34,w-34))+'px');
   capEl.style.transformOrigin=clamp(s.x-left,34,Math.max(34,w-34))+'px 100%';
