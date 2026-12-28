@@ -63,14 +63,19 @@ const lifeLocale = (() => {
     punchVoice: ["삶의 의미 같은 건 없구요, 아무나 죽인 거였습니다~", "Life has no meaning. I was just killing people at random.", "生きる意味なんてありませんよ。適当に人を殺してただけです。", "人生哪有什么意义，我就是随便杀几个人而已啦。", "人生哪有什麼意義，我就是隨便殺幾個人而已啦。"],
     laugh: ["ㅋㅋㅋㄱㄲㅋㄱㅣ", "HAHAHAHA", "ハハハハハハハハ", "哈哈哈哈哈哈哈哈", "哈哈哈哈哈哈哈哈"]
   };
-  // 순화버전(window.HG_MILD): 총은 물총. 대사는 원본 그대로 두고 총소리와 장전 글만 바꾼다
+  // 한국판(window.HG_MILD): 총 대신 분필을 던진다. 대사는 원본 그대로 두고 소리 글자와 조작 안내만 바꾼다
   if (window.HG_MILD) Object.assign(messages, {
-    bang: ["찍", "Squirt", "ピュッ", "滋", "滋"],
-    reload: ["물 채우는 중…", "Refilling…", "給水中…", "加水中…", "加水中…"],
-    thud: ["철썩", "Splash", "バシャ", "哗", "嘩"],
-    whack: ["찰싹", "Splat", "ピシャ", "啪", "啪"],
-    crack: ["첨벙", "Sploosh", "ザブン", "噗", "噗"],
-    touchHint: ["화면 드래그: 조준 · 찍 버튼: 발사", "Drag to aim · Tap Squirt to fire", "ドラッグで照準 · ピュッで発射", "拖动瞄准 · 按「滋」射击", "拖曳瞄準 · 按「滋」射擊"]
+    fire: ["던지기", "Throw", "投げる", "扔", "丟"],
+    bang: ["휙", "Toss", "ヒュッ", "嗖", "咻"],
+    reload: ["분필 꺼내는 중…", "Grabbing chalk…", "チョークを補充中…", "正在拿粉笔…", "正在拿粉筆…"],
+    clack: ["촤락", "Fwip", "シャッ", "唰", "唰"],
+    thud: ["콩", "Bonk", "コン", "咚", "咚"],
+    whack: ["빡", "Bonk", "ゴン", "啪", "啪"],
+    crack: ["딱", "Tock", "コツン", "嗒", "嗒"],
+    aimHint: ["손 든 사람을 맞히세요", "Hit those with a hand up", "手を挙げた人に当てよう", "扔中举手的人", "丟中舉手的人"],
+    touchHint: ["화면 드래그: 조준 · 휙 버튼: 던지기", "Drag to aim · Tap Toss to throw", "ドラッグで照準 · ヒュッで投げる", "拖动瞄准 · 按「嗖」扔出", "拖曳瞄準 · 按「咻」丟出"],
+    mouseHint: ["마우스: 조준 · 클릭: 던지기 · R: 분필 꺼내기", "Mouse to aim · Click to throw · R for more chalk", "マウスで照準 · クリックで投げる · Rで補充", "鼠标瞄准 · 点击扔出 · R 拿粉笔", "滑鼠瞄準 · 點擊丟出 · R 拿粉筆"],
+    wrongHint: ["엉뚱한 사람을 맞히면 −{n}초", "Wrong person: −{n}s", "人違いは −{n}秒", "扔错人扣 {n} 秒", "丟錯人扣 {n} 秒"]
   });
   const tags = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant'];
   const names = ['한국어', 'English', '日本語', '简体中文', '繁體中文'];
