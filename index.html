@@ -925,6 +925,15 @@ body.playing-round #languageBox{right:auto;left:calc(var(--safe-l) + 118px)}
 html:not(:lang(ko)) :is(#caption,#joke,#hint,#remark){word-break:normal;overflow-wrap:anywhere}
 html:lang(en) #fire{font-size:26px}
 @media(max-width:400px){html:lang(en) #title h1{font-size:clamp(40px,12vw,48px)}}
+/* 폰을 눕혔을 때: 끝 점수판은 오른쪽 위 단추들 아래에서 시작하고, 제목과 다시 하기는 그 밑에 들어가게 줄인다 */
+@media (orientation:landscape) and (max-height:500px){
+  #board{top:calc(var(--safe-t) + 70px);bottom:auto;padding:8px 20px 6px;min-width:320px}
+  #board .row{font-size:15px;padding:1px 0}
+  #board .sum{margin-top:5px;padding-top:4px;font-size:21px}
+  #againBox{bottom:calc(var(--safe-b) + 16px)}
+  #againBox .t{font-size:40px;margin-bottom:4px}
+  #again{padding:7px 22px 8px;font-size:18px}
+}
 @supports not (inset: 0) {
   #stage, #fx, #black, #edge, #title, #language {
     top: 0; right: 0; bottom: 0; left: 0;
